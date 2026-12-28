@@ -171,10 +171,10 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-[var(--color-background)] dark:bg-slate-950 dark:text-slate-100">
       <Header />
-      <main className="portfolio-main space-y-4 [&>section]:!py-0 [&>section]:scroll-mt-28 lg:[&>section]:scroll-mt-20">
+      <main className="portfolio-main space-y-7 sm:space-y-9 [&>section]:!py-0 [&>section]:scroll-mt-28 lg:[&>section]:scroll-mt-20">
         <section id="home" className="relative overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(15,118,110,.18),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(245,158,11,.18),transparent_28%)]" />
-          <div className="container-app grid items-center gap-6 lg:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+          <div className="container-app grid items-start gap-6 lg:items-stretch lg:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
             <div className="min-w-0 animate-fade-up">
               <p className="mb-4 inline-flex rounded-full bg-teal-50 px-4 py-2 text-sm font-bold text-brand-primary ring-1 ring-teal-100 dark:bg-teal-950/40 dark:ring-teal-900">{heroBadgeText}</p>
               <h1 className="text-3xl leading-tight text-slate-950 dark:text-white md:text-4xl">{home.name}</h1>
@@ -192,8 +192,8 @@ export default function PortfolioPage() {
               </div>
             </div>
             {(home.profile_image_url || settings.images?.profileImageUrl) && (
-              <div className="relative">
-                <img className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl" src={home.profile_image_url || settings.images?.profileImageUrl} alt={home.name} loading="eager" />
+              <div className="relative lg:min-h-0 lg:self-stretch">
+                <img className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl lg:absolute lg:inset-0 lg:h-full lg:aspect-auto lg:object-[center_30%]" src={home.profile_image_url || settings.images?.profileImageUrl} alt={home.name} loading="eager" />
                 <div className="absolute bottom-3 left-3 right-3 sm:right-auto rounded-2xl bg-white p-3 sm:p-4 shadow-app dark:bg-slate-900">
                   <div className="flex items-center gap-3"><Award className="text-brand-accent" /><span className="font-semibold">Featured Professional</span></div>
                   <p className="mt-1 text-sm text-slate-500">Chef, Instructor & Food Processing Trainee</p>
