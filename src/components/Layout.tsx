@@ -13,19 +13,22 @@ export function Header() {
   useEffect(() => { document.documentElement.classList.toggle('dark', dark); }, [dark]);
   return (
     <header className="glass sticky top-0 z-50 border-b border-slate-200/60 dark:border-slate-800/80 dark:bg-slate-950/80">
-      <div className="container-app flex min-h-16 items-center justify-between gap-4 py-3">
-        <a href="#home" className="flex items-center gap-3 font-extrabold text-slate-950 dark:text-white">
-          <img src={settings.branding?.logoUrl || '/favicon.svg'} alt="Logo" className="h-9 w-9 rounded-xl" loading="lazy" />
-          <span className="hidden sm:inline">{settings.branding?.websiteName || 'Portfolio'}</span>
+      <div className="container-app flex min-h-16 items-center justify-between gap-3 py-2">
+        <a href="#home" className="flex min-w-0 shrink-0 items-center gap-2 font-semibold text-slate-950 dark:text-white">
+          <img src={settings.branding?.logoUrl || '/favicon.svg'} alt="Logo" className="h-9 w-9 shrink-0 rounded-xl" loading="lazy" />
+          <span className="hidden max-w-40 truncate sm:inline">{settings.branding?.websiteName || 'Portfolio'}</span>
         </a>
-        <nav className="hidden max-w-4xl items-center gap-4 overflow-x-auto text-sm font-semibold text-slate-600 lg:flex dark:text-slate-300">
+        <nav className="hidden min-w-0 flex-1 items-center gap-3 overflow-x-auto text-sm font-medium text-slate-600 lg:flex dark:text-slate-300">
           {nav.map(([label, href]) => <a key={href} href={href} className="whitespace-nowrap hover:text-brand-primary">{label}</a>)}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button aria-label="Toggle dark mode" onClick={() => setDark(!dark)} className="focus-ring rounded-full border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-900">{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
-          <Link to="/admin/login" className="focus-ring rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white dark:bg-white dark:text-slate-950">Admin</Link>
+          <Link to="/admin/login" className="focus-ring rounded-full bg-slate-950 px-3 py-2 text-sm font-semibold text-white dark:bg-white dark:text-slate-950">Admin</Link>
         </div>
       </div>
+      <nav aria-label="Portfolio sections" className="container-app flex gap-4 overflow-x-auto pb-2 text-sm font-medium text-slate-600 lg:hidden dark:text-slate-300">
+        {nav.map(([label, href]) => <a key={href} href={href} className="shrink-0 whitespace-nowrap hover:text-brand-primary">{label}</a>)}
+      </nav>
     </header>
   );
 }

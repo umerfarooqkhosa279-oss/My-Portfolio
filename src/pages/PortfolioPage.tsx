@@ -171,20 +171,20 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-[var(--color-background)] dark:bg-slate-950 dark:text-slate-100">
       <Header />
-      <main className="space-y-4 [&>section]:!py-0 [&>section]:scroll-mt-20">
+      <main className="portfolio-main space-y-4 [&>section]:!py-0 [&>section]:scroll-mt-28 lg:[&>section]:scroll-mt-20">
         <section id="home" className="relative overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(15,118,110,.18),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(245,158,11,.18),transparent_28%)]" />
-          <div className="container-app grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
-            <div className="animate-fade-up">
+          <div className="container-app grid items-center gap-6 lg:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+            <div className="min-w-0 animate-fade-up">
               <p className="mb-4 inline-flex rounded-full bg-teal-50 px-4 py-2 text-sm font-bold text-brand-primary ring-1 ring-teal-100 dark:bg-teal-950/40 dark:ring-teal-900">{heroBadgeText}</p>
-              <h1 className="text-4xl leading-tight text-slate-950 dark:text-white md:text-6xl">{home.name}</h1>
-              <h2 className="mt-4 text-xl font-semibold text-brand-primary md:text-2xl">{home.professional_title}</h2>
-<p  className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 text-justify" style={{ textAlign: 'justify' }}> {home.hero_text} </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <h1 className="text-3xl leading-tight text-slate-950 dark:text-white md:text-4xl">{home.name}</h1>
+              <h2 className="mt-3 text-lg font-semibold text-brand-primary">{home.professional_title}</h2>
+<p  className="mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 text-left md:text-justify"> {home.hero_text} </p>
+              <div className="mt-5 flex flex-wrap gap-3">
                 {home.resume_url && <ButtonLink href={home.resume_url}><Download className="mr-2" size={18} /> Download CV</ButtonLink>}
                 <ButtonLink href="#contact" variant="light">Contact Me</ButtonLink>
               </div>
-              <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold text-slate-500">
+              <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-slate-500">
                 {Object.entries(social).map(([key, value]) => {
                   const href = key.toLowerCase() === 'whatsapp' ? normalizeWhatsAppLink(value) : String(value || '').trim();
                   return href ? <a className="hover:text-brand-primary" key={key} href={href} target="_blank" rel="noreferrer">{key}</a> : null;
@@ -194,23 +194,23 @@ export default function PortfolioPage() {
             {(home.profile_image_url || settings.images?.profileImageUrl) && (
               <div className="relative">
                 <img className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl" src={home.profile_image_url || settings.images?.profileImageUrl} alt={home.name} loading="eager" />
-                <div className="absolute -bottom-6 -left-4 rounded-3xl bg-white p-5 shadow-app dark:bg-slate-900">
-                  <div className="flex items-center gap-3"><Award className="text-brand-accent" /><span className="font-extrabold">Featured Professional</span></div>
+                <div className="absolute bottom-3 left-3 right-3 sm:right-auto rounded-2xl bg-white p-3 sm:p-4 shadow-app dark:bg-slate-900">
+                  <div className="flex items-center gap-3"><Award className="text-brand-accent" /><span className="font-semibold">Featured Professional</span></div>
                   <p className="mt-1 text-sm text-slate-500">Chef, Instructor & Food Processing Trainee</p>
                 </div>
               </div>
             )}
           </div>
           {!!home.stats?.length && (
-            <div className="container-app mt-14 grid gap-4 md:grid-cols-4">
-              {home.stats.map((item: any) => <Card key={item.label} className="p-5 text-center"><p className="text-3xl font-extrabold text-brand-primary">{item.value}</p><p className="mt-1 text-sm text-slate-500">{item.label}</p></Card>)}
+            <div className="container-app mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {home.stats.map((item: any) => <Card key={item.label} className="text-center"><p className="portfolio-stat text-2xl font-semibold text-brand-primary">{item.value}</p><p className="mt-1 text-sm text-slate-500">{item.label}</p></Card>)}
             </div>
           )}
-          <div className="container-app mt-8 grid gap-5 lg:grid-cols-[1fr_260px]">
+          <div className="container-app mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
             {!!home.achievements?.length && (
               <Card>
                 <h3 className="mb-4 text-xl">Featured Achievements</h3>
-                <div className="grid gap-3 md:grid-cols-3">{home.achievements.map((a: string) => <div key={a} className="rounded-2xl bg-slate-50 p-4 text-sm dark:bg-slate-900" style={{ textAlign: 'justify' }} ><Star className="mb-3 text-brand-accent" size={18} />{a}</div>)}</div>
+                <div className="grid gap-3 md:grid-cols-3">{home.achievements.map((a: string) => <div key={a} className="rounded-2xl bg-slate-50 p-4 text-sm dark:bg-slate-900"  ><Star className="mb-3 text-brand-accent" size={18} />{a}</div>)}</div>
               </Card>
             )}
             {home.qr_code_url && <Card className="text-center"><QrCode className="mx-auto mb-3 text-brand-primary" /><img src={home.qr_code_url} alt="QR code" className="mx-auto h-32 w-32" loading="lazy" /><p className="mt-3 text-sm text-slate-500">Scan for profile / CV</p></Card>}
@@ -218,53 +218,53 @@ export default function PortfolioPage() {
         </section>
 
         <Section id="about" eyebrow="About" title="Culinary profile built on passion and practice">
-          {content.about_sections.length ? <div className="grid gap-5 md:grid-cols-2">{content.about_sections.map((item: any) => <Card key={item.id}><h3 className="mb-3 text-xl">{item.title}</h3><p className="leading-7 text-slate-600 dark:text-slate-300">{item.body}</p></Card>)}</div> : <EmptyState label="No about content yet." />}
+          {content.about_sections.length ? <div className="grid gap-4 md:grid-cols-2">{content.about_sections.map((item: any) => <Card key={item.id}><h3 className="mb-3 text-xl">{item.title}</h3><p className="leading-7 text-slate-600 dark:text-slate-300">{item.body}</p></Card>)}</div> : <EmptyState label="No about content yet." />}
         </Section>
 
         <Section id="experience" eyebrow="Experience" title="Professional experience">
-          {content.experiences.length ? <div className="grid gap-5">{content.experiences.map((item: any) => <Card key={item.id}><div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between"><div><Briefcase className="mb-3 text-brand-primary" /><h3 className="text-2xl">{item.role}</h3><p className="font-semibold text-slate-600 dark:text-slate-300">{item.organization} • {item.location}</p><p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">{item.description}</p></div><span className="rounded-full bg-slate-100 px-4 py-2 text-sm dark:bg-slate-800">{item.start_date?.slice(0,4)} – {item.end_date?.slice(0,4) || 'Present'}</span></div></Card>)}</div> : <EmptyState label="No experience records yet." />}
+          {content.experiences.length ? <div className="grid gap-5">{content.experiences.map((item: any) => <Card key={item.id}><div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between"><div><Briefcase className="mb-3 text-brand-primary" /><h3 className="text-2xl">{item.role}</h3><p className="font-semibold text-slate-600 dark:text-slate-300">{item.organization} • {item.location}</p><p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">{item.description}</p></div><span className="self-start shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-4 py-2 text-sm dark:bg-slate-800">{item.start_date?.slice(0,4)} – {item.end_date?.slice(0,4) || 'Present'}</span></div></Card>)}</div> : <EmptyState label="No experience records yet." />}
         </Section>
 
         <Section id="education" eyebrow="Education" title="Academic qualifications">
-          {content.education.length ? <div className="grid gap-5 md:grid-cols-2">{content.education.map((item: any) => <Card key={item.id}><GraduationCap className="mb-3 text-brand-primary" /><h3 className="text-xl">{item.degree}</h3><p className="mt-1 font-semibold text-slate-600 dark:text-slate-300">{item.institution}, {item.location}</p><p className="mt-2 text-sm text-brand-primary">{item.year}</p><p className="mt-3 text-slate-600 dark:text-slate-300">{item.description}</p></Card>)}</div> : <EmptyState label="No education records yet." />}
+          {content.education.length ? <div className="grid gap-4 md:grid-cols-2">{content.education.map((item: any) => <Card key={item.id}><GraduationCap className="mb-3 text-brand-primary" /><h3 className="text-xl">{item.degree}</h3><p className="mt-1 font-semibold text-slate-600 dark:text-slate-300">{item.institution}, {item.location}</p><p className="mt-2 text-sm text-brand-primary">{item.year}</p><p className="mt-3 text-slate-600 dark:text-slate-300">{item.description}</p></Card>)}</div> : <EmptyState label="No education records yet." />}
         </Section>
 
         <Section id="skills" eyebrow="Skills" title="Core professional skills">
-          {content.skills.length ? <div className="grid gap-5 md:grid-cols-2">{content.skills.map((skill: any) => <Card key={skill.id}><div className="flex justify-between"><h3 className="font-bold">{skill.name}</h3><span className="text-sm font-bold text-brand-primary">{skill.percentage}%</span></div><p className="mb-3 mt-1 text-sm text-slate-500">{skill.category}</p><div className="h-3 rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-3 rounded-full bg-brand-primary" style={{ width: `${skill.percentage}%` }} /></div></Card>)}</div> : <EmptyState label="No skills yet." />}
+          {content.skills.length ? <div className="grid gap-4 md:grid-cols-2">{content.skills.map((skill: any) => <Card key={skill.id}><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{skill.name}</h3><span className="text-sm font-bold text-brand-primary">{skill.percentage}%</span></div><p className="mb-3 mt-1 text-sm text-slate-500">{skill.category}</p><div className="h-3 rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-3 rounded-full bg-brand-primary" style={{ width: `${skill.percentage}%` }} /></div></Card>)}</div> : <EmptyState label="No skills yet." />}
         </Section>
 
         <Section id="certifications" eyebrow="Certifications" title="Certifications and credentials">
-          {content.certifications.length ? <div className="grid gap-5 md:grid-cols-2">{content.certifications.map((item: any) => <Card key={item.id}><Award className="mb-3 text-brand-accent" /><h3 className="text-xl">{item.title}</h3><p className="text-slate-600 dark:text-slate-300">{item.issuer}</p><p className="my-2 text-sm text-slate-500">Issued: {item.issue_date}</p><p className="text-slate-600 dark:text-slate-300">{item.description}</p>{item.certificate_url && <a className="mt-4 inline-flex items-center font-bold text-brand-primary" href={item.certificate_url}>View certificate <ExternalLink className="ml-2" size={16} /></a>}</Card>)}</div> : <EmptyState label="No certifications yet." />}
+          {content.certifications.length ? <div className="grid gap-4 md:grid-cols-2">{content.certifications.map((item: any) => <Card key={item.id}><Award className="mb-3 text-brand-accent" /><h3 className="text-xl">{item.title}</h3><p className="text-slate-600 dark:text-slate-300">{item.issuer}</p><p className="my-2 text-sm text-slate-500">Issued: {item.issue_date}</p><p className="text-slate-600 dark:text-slate-300">{item.description}</p>{item.certificate_url && <a className="mt-4 inline-flex items-center font-bold text-brand-primary" href={item.certificate_url}>View certificate <ExternalLink className="ml-2" size={16} /></a>}</Card>)}</div> : <EmptyState label="No certifications yet." />}
         </Section>
 
         <Section id="teaching" eyebrow="Teaching Portfolio" title="Teaching materials and academic resources">
-          {content.teaching_materials.length ? <div className="grid gap-5 md:grid-cols-2">{content.teaching_materials.map((item: any) => <Card key={item.id}><h3 className="text-xl">{item.title}</h3><p className="mt-1 text-sm font-semibold text-brand-primary">{item.course} • {item.material_type}</p><p className="mt-3 text-slate-600 dark:text-slate-300">{item.description}</p>{item.document_url && <a className="mt-4 inline-flex items-center font-bold text-brand-primary" href={item.document_url}>Open material <ExternalLink className="ml-2" size={16} /></a>}</Card>)}</div> : <EmptyState label="No teaching materials yet." />}
+          {content.teaching_materials.length ? <div className="grid gap-4 md:grid-cols-2">{content.teaching_materials.map((item: any) => <Card key={item.id}><h3 className="text-xl">{item.title}</h3><p className="mt-1 text-sm font-semibold text-brand-primary">{item.course} • {item.material_type}</p><p className="mt-3 text-slate-600 dark:text-slate-300">{item.description}</p>{item.document_url && <a className="mt-4 inline-flex items-center font-bold text-brand-primary" href={item.document_url}>Open material <ExternalLink className="ml-2" size={16} /></a>}</Card>)}</div> : <EmptyState label="No teaching materials yet." />}
         </Section>
 
         <Section id="projects" eyebrow="Projects" title="Projects and achievements">
-          {content.projects.length ? <div className="grid gap-5 md:grid-cols-2">{content.projects.map((item: any) => <Card key={item.id} className="overflow-hidden p-0">{item.image_url && <img src={item.image_url} alt={item.title} className="h-56 w-full object-cover" loading="lazy" />}<div className="p-6"><h3 className="text-xl">{item.title}</h3><p className="mt-1 text-sm text-brand-primary">{item.client_or_context} • {item.project_date}</p><p className="mt-3 text-slate-600 dark:text-slate-300">{item.description}</p></div></Card>)}</div> : <EmptyState label="No projects yet." />}
+          {content.projects.length ? <div className="grid gap-4 md:grid-cols-2">{content.projects.map((item: any) => <Card key={item.id} className="overflow-hidden !p-0">{item.image_url && <img src={item.image_url} alt={item.title} className="h-56 w-full object-cover" loading="lazy" />}<div className="p-6"><h3 className="text-xl">{item.title}</h3><p className="mt-1 text-sm text-brand-primary">{item.client_or_context} • {item.project_date}</p><p className="mt-3 text-slate-600 dark:text-slate-300">{item.description}</p></div></Card>)}</div> : <EmptyState label="No projects yet." />}
         </Section>
 
         <Section id="consultancy" eyebrow="Consultancy" title="Consultancy work">
-          {content.consultancy_projects.length ? <div className="grid gap-5 md:grid-cols-2">{content.consultancy_projects.map((item: any) => <Card key={item.id}><Users className="mb-3 text-brand-primary" /><h3 className="text-xl">{item.title}</h3><p className="mt-1 font-semibold text-slate-600 dark:text-slate-300">{item.client}</p><p className="my-2 text-sm text-slate-500">{item.consultancy_date}</p><p className="text-slate-600 dark:text-slate-300">{item.description}</p></Card>)}</div> : <EmptyState label="No consultancy records yet." />}
+          {content.consultancy_projects.length ? <div className="grid gap-4 md:grid-cols-2">{content.consultancy_projects.map((item: any) => <Card key={item.id}><Users className="mb-3 text-brand-primary" /><h3 className="text-xl">{item.title}</h3><p className="mt-1 font-semibold text-slate-600 dark:text-slate-300">{item.client}</p><p className="my-2 text-sm text-slate-500">{item.consultancy_date}</p><p className="text-slate-600 dark:text-slate-300">{item.description}</p></Card>)}</div> : <EmptyState label="No consultancy records yet." />}
         </Section>
 
         <Section id="gallery" eyebrow="Gallery" title="Professional gallery">
-          {content.gallery_items.length ? <div className="grid gap-5 md:grid-cols-3">{content.gallery_items.map((item: any) => <figure key={item.id} className="overflow-hidden rounded-app bg-white shadow-app dark:bg-slate-900"><img src={item.image_url} alt={item.title} className="h-64 w-full object-cover transition duration-500 hover:scale-105" loading="lazy" /><figcaption className="p-4"><p className="font-bold">{item.title}</p><p className="text-sm text-slate-500">{item.category}</p></figcaption></figure>)}</div> : <EmptyState label="No gallery items yet." />}
+          {content.gallery_items.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{content.gallery_items.map((item: any) => <figure key={item.id} className="overflow-hidden rounded-app bg-white shadow-app dark:bg-slate-900"><img src={item.image_url} alt={item.title} className="h-64 w-full object-cover transition duration-500 hover:scale-105" loading="lazy" /><figcaption className="p-4"><p className="font-bold">{item.title}</p><p className="text-sm text-slate-500">{item.category}</p></figcaption></figure>)}</div> : <EmptyState label="No gallery items yet." />}
         </Section>
 
         <Section id="testimonials" eyebrow="Testimonials" title="What people say">
-          {content.testimonials.length ? <div className="grid gap-5 md:grid-cols-2">{content.testimonials.map((item: any) => <Card key={item.id}><p className="text-lg leading-8 text-slate-600 dark:text-slate-300">“{item.quote}”</p><div className="mt-5"><p className="font-bold">{item.name}</p><p className="text-sm text-slate-500">{item.role}</p></div></Card>)}</div> : <EmptyState label="No testimonials yet." />}
+          {content.testimonials.length ? <div className="grid gap-4 md:grid-cols-2">{content.testimonials.map((item: any) => <Card key={item.id}><p className="text-base leading-7 text-slate-600 dark:text-slate-300">“{item.quote}”</p><div className="mt-5"><p className="font-bold">{item.name}</p><p className="text-sm text-slate-500">{item.role}</p></div></Card>)}</div> : <EmptyState label="No testimonials yet." />}
         </Section>
 
         <Section id="contact" eyebrow="Contact" title="Available for culinary training, teaching opportunities, and cruise ship roles">
-          <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
             <Card>
               {contact ? (
                 <div className="space-y-5 text-slate-600 dark:text-slate-300">
-                  {contact.phone && <p className="flex gap-3"><Phone className="text-brand-primary" /> {contact.phone}</p>}
-                  {contact.email && <p className="flex gap-3"><Mail className="text-brand-primary" /> {contact.email}</p>}
-                  {contact.office_address && <p className="flex gap-3"><MapPin className="text-brand-primary" /> {contact.office_address}</p>}
+                  {contact.phone && <p className="flex gap-3"><Phone className="shrink-0 text-brand-primary" /> {contact.phone}</p>}
+                  {contact.email && <p className="flex gap-3"><Mail className="shrink-0 text-brand-primary" /> {contact.email}</p>}
+                  {contact.office_address && <p className="flex gap-3"><MapPin className="shrink-0 text-brand-primary" /> {contact.office_address}</p>}
                 </div>
               ) : <EmptyState label="No contact information yet." />}
             </Card>
