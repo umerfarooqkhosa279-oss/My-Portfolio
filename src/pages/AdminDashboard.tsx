@@ -7,7 +7,6 @@ import { managers } from '../admin/config';
 import GenericManager from '../admin/GenericManager';
 import SettingsManager from '../admin/SettingsManager';
 import MessagesManager from '../admin/MessagesManager';
-import { api } from '../lib/cloudflare';
 
 export default function AdminDashboard() {
   const [active, setActive] = useState('overview');
@@ -38,7 +37,6 @@ export default function AdminDashboard() {
           {activeManager && <GenericManager config={activeManager} onChanged={reloadSettings} />}
           {active === 'settings' && <SettingsManager />}
           {active === 'messages' && <MessagesManager />}
-          {active === 'overview' && <MigrationFiles />}
         </main>
       </div>
     </div>
@@ -60,35 +58,4 @@ function Overview() {
       
     </div>
   );
-}
-
-function MigrationFiles() {
-  const [manifest,setManifest]=useState('');
-  const [results,setResults]=useState<string[]>([]);
-  const [busy,setBusy]=useState(false);
-  async function migrate() {
-    let files: {bucket:string;path:string}[];
-    try {
-      files=JSON.parse(manifest);
-      if (!Array.isArray(files) || files.length>50 || !files.length || files.some(f => !f || !['documents','portfolio-assets'].includes(f.bucket) || typeof f.path!=='string')) throw new Error('Invalid manifest');
-    } catch { setResults(['Enter a JSON array of valid bucket and path objects (maximum 50).']); return; }
-    setBusy(true);setResults([]);
-    try {
-      for (const file of files) {
-        try {
-          const result=await api('migrate-file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(file)});
-          setResults(prev=>[...prev, 'Imported '+file.path+' ('+(result.bytes??'verified')+' bytes)']);
-        } catch (error) {
-          setResults(prev=>[...prev,'Failed '+file.path+': '+(error instanceof Error?error.message:String(error))]);
-        }
-      }
-    } finally {setBusy(false);}
-  }
-  return <section className="admin-card mt-5">
-    <h2 className="text-lg font-bold">Temporary file migration</h2>
-    <label htmlFor="migration-manifest" className="block mt-2 text-sm">Existing public file manifest (JSON)</label>
-    <textarea id="migration-manifest" value={manifest} onChange={e=>setManifest(e.target.value)} disabled={busy} rows={6} className="w-full rounded-md border p-2 mt-2 text-sm dark:bg-slate-900"/>
-    <button type="button" disabled={busy||!manifest.trim()} onClick={migrate} className="mt-3 rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white disabled:opacity-50">{busy?'Importing…':'Import files to Cloudflare'}</button>
-    <ul className="mt-3 space-y-1 break-words text-sm" aria-live="polite">{results.map((result,i)=><li key={i}>{result}</li>)}</ul>
-  </section>;
 }
