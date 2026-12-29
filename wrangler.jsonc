@@ -17,6 +17,21 @@
           "id": "90b73fd078de49689fd8d972e561414f"
         }
       ]
+    },
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "portfolio-cloudflare-staging",
+          "database_id": "09228042-9014-49ee-a197-48c19f8d3a57"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "FILES",
+          "id": "90b73fd078de49689fd8d972e561414f"
+        }
+      ]
     }
   }
 }

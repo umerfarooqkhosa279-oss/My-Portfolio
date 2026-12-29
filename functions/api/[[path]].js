@@ -1,4 +1,4 @@
-// Preview-only Cloudflare backend. Database and file access are enforced server-side.
+// Cloudflare Pages backend. Database and file access are enforced server-side.
 const CONTENT = {
  home_profiles:'name professional_title hero_text profile_image_url resume_url qr_code_url social_links achievements stats',
  about_sections:'title body sort_order', experiences:'role organization location start_date end_date description sort_order',
@@ -69,10 +69,6 @@ export async function onRequest({request:req,env}) {
  const url=new URL(req.url),parts=url.pathname.split('/').filter(Boolean).slice(1).map(decodeURIComponent),method=req.method;
  if(!['GET','HEAD'].includes(method)&&req.headers.get('origin')!==url.origin)throw error(403,'Invalid request origin.');
 
- if(parts[0]==='migration'&&parts[1]==='ready'&&method==='GET'){
-   const p=env.PORTFOLIO_ADMIN_PASSWORD;
-   return json({adminSecret:typeof p!=='string'||!p?'missing':p.length<12?'too_short':'configured'});
- }
  if(parts[0]==='auth'&&parts[1]==='session'&&method==='GET')return json({user:await admin(req,env)});
  if(parts[0]==='auth'&&parts[1]==='login'&&method==='POST'){
   if(typeof env.PORTFOLIO_ADMIN_PASSWORD!=='string'||!env.PORTFOLIO_ADMIN_PASSWORD)throw error(503,'Admin password secret is missing from this deployment.');
