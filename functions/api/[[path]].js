@@ -70,7 +70,8 @@ export async function onRequest({request:req,env}) {
  if(!['GET','HEAD'].includes(method)&&req.headers.get('origin')!==url.origin)throw error(403,'Invalid request origin.');
  if(parts[0]==='auth'&&parts[1]==='session'&&method==='GET')return json({user:await admin(req,env)});
  if(parts[0]==='auth'&&parts[1]==='login'&&method==='POST'){
-  if(!env.PORTFOLIO_ADMIN_PASSWORD||env.PORTFOLIO_ADMIN_PASSWORD.length<12)throw error(503,'Admin credential has not been provisioned.');
+  if(typeof env.PORTFOLIO_ADMIN_PASSWORD!=='string'||!env.PORTFOLIO_ADMIN_PASSWORD)throw error(503,'Admin password secret is missing from this deployment.');
+  if(env.PORTFOLIO_ADMIN_PASSWORD.length<12)throw error(503,'Admin password secret must contain at least 12 characters.');
   const p=await body(req,4096);if(typeof p.usernameOrEmail!=='string'||typeof p.password!=='string'||p.usernameOrEmail.length>254||p.password.length>512)throw error(400,'Invalid credentials.');
   await rate(req,env,'login',8,900000,80);
   const a=await env.DB.prepare('SELECT id,email FROM admin_users WHERE lower(username)=lower(?) OR lower(email)=lower(?) LIMIT 2').bind(p.usernameOrEmail.trim(),p.usernameOrEmail.trim()).all();
