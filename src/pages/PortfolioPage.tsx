@@ -3,7 +3,7 @@ import { Award, Briefcase, Download, ExternalLink, GraduationCap, Mail, MapPin, 
 import { Header, Footer, FloatingActions } from '../components/Layout';
 import { ButtonLink, Card, EmptyState, Section } from '../components/ui';
 import { demoContent, demoHome } from '../data/demo';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isCloudflareConfigured, cloudflare } from '../lib/cloudflare';
 import { useSettings } from '../context/SettingsContext';
 
 type ContentState = typeof demoContent;
@@ -37,16 +37,16 @@ const emptyContent: ContentState = {
 };
 
 async function loadTable(table: string, fallback: any[] = []) {
-  if (!isSupabaseConfigured || !supabase) return fallback;
+  if (!isCloudflareConfigured || !cloudflare) return fallback;
 
-  const { data, error } = await supabase
+  const { data, error } = await cloudflare
     .from(table)
     .select('*')
     .order('sort_order', { ascending: true });
 
   if (error) throw error;
 
-  // Important: when Supabase is configured, do NOT return demo fallback.
+  // Important: when Cloudflare is configured, do NOT return demo fallback.
   // This prevents dummy content from appearing before/after CMS data loads.
   return data || [];
 }
@@ -66,14 +66,14 @@ export default function PortfolioPage() {
       setLoadError('');
 
       try {
-        if (!isSupabaseConfigured || !supabase) {
-          // Demo mode only for local development when Supabase env variables are missing.
+        if (!isCloudflareConfigured || !cloudflare) {
+          // Demo mode only for local development when Cloudflare env variables are missing.
           setHome(demoHome);
           setContent(demoContent);
           return;
         }
 
-        const { data: homeRows, error: homeError } = await supabase
+        const { data: homeRows, error: homeError } = await cloudflare
           .from('home_profiles')
           .select('*')
           .order('updated_at', { ascending: false })
@@ -157,8 +157,8 @@ export default function PortfolioPage() {
     e.preventDefault();
     setFormState('Sending...');
     try {
-      if (supabase) {
-        const { error } = await supabase.from('contact_messages').insert(contactForm);
+      if (cloudflare) {
+        const { error } = await cloudflare.from('contact_messages').insert(contactForm);
         if (error) throw error;
       }
       setContactForm({ name: '', email: '', message: '' });

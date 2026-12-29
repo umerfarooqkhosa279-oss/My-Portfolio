@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trash2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { cloudflare } from '../lib/cloudflare';
 
 export default function MessagesManager() {
   const [messages, setMessages] = useState<any[]>([]);
@@ -8,8 +8,8 @@ export default function MessagesManager() {
 
   async function load() {
     try {
-      if (!supabase) throw new Error('Supabase is not configured.');
-      const { data, error } = await supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
+      if (!cloudflare) throw new Error('Cloudflare is not configured.');
+      const { data, error } = await cloudflare.from('contact_messages').select('*').order('created_at', { ascending: false });
       if (error) throw error;
       setMessages(data || []);
     } catch (error: any) { setNotice(error.message); }
@@ -18,8 +18,8 @@ export default function MessagesManager() {
 
   async function remove(id: string) {
     if (!confirm('Delete this message?')) return;
-    if (!supabase) return;
-    const { error } = await supabase.from('contact_messages').delete().eq('id', id);
+    if (!cloudflare) return;
+    const { error } = await cloudflare.from('contact_messages').delete().eq('id', id);
     if (error) setNotice(error.message); else load();
   }
 

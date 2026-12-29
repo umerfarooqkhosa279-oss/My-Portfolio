@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { cloudflare, isCloudflareConfigured } from '../lib/cloudflare';
 import { applySeo } from '../lib/seo';
 import { defaultSettings } from '../data/demo';
 
@@ -44,8 +44,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const reloadSettings = async () => {
     setLoading(true);
     try {
-      if (isSupabaseConfigured && supabase) {
-        const { data, error } = await supabase.from('site_settings').select('*');
+      if (isCloudflareConfigured && cloudflare) {
+        const { data, error } = await cloudflare.from('site_settings').select('*');
         if (error) throw error;
         if (data && data.length) setSettings({ ...defaultSettings, ...rowsToSettings(data) });
       }

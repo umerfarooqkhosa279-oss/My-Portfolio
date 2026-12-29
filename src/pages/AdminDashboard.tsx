@@ -53,9 +53,9 @@ function Overview() {
       <div className="grid gap-5 md:grid-cols-3">
         <div className="admin-card"><p className="text-3xl font-extrabold text-brand-primary">12</p><p className="text-sm text-slate-500">Portfolio sections</p></div>
         <div className="admin-card"><p className="text-3xl font-extrabold text-brand-primary">7</p><p className="text-sm text-slate-500">Customization groups</p></div>
-        <div className="admin-card"><p className="text-3xl font-extrabold text-brand-primary">4</p><p className="text-sm text-slate-500">Storage buckets</p></div>
+        <div className="admin-card"><p className="text-3xl font-extrabold text-brand-primary">1</p><p className="text-sm text-slate-500">KV storage namespace</p></div>
       </div>
-      <div className="admin-card"><h2 className="text-xl font-bold">Setup reminder</h2><p className="mt-2 text-slate-500">Create the admin account in Supabase Auth, run the SQL schema, add environment variables, then deploy to Vercel. Full instructions are in README.md.</p></div>
+      
     </div>
   );
 }

@@ -27,7 +27,7 @@ export default function AdminLogin() {
         <Link to="/" className="text-sm font-bold text-brand-primary">← Back to website</Link>
         <div className="mt-8 grid h-14 w-14 place-items-center rounded-2xl bg-teal-50 text-brand-primary dark:bg-teal-950"><Lock /></div>
         <h1 className="mt-5 text-3xl font-extrabold text-slate-950 dark:text-white">Admin Login</h1>
-        <p className="mt-2 text-sm text-slate-500">Use the admin username/email and password created in Supabase Auth.</p>
+        <p className="mt-2 text-sm text-slate-500">Use your portfolio admin username or email and password.</p>
         <div className="mt-6 grid gap-4">
           <label><span className="admin-label">Admin Username or Email</span><input className="admin-input mt-1" value={username} onChange={e => setUsername(e.target.value)} required autoComplete="username" /></label>
           <label><span className="admin-label">Password</span><input className="admin-input mt-1" type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" /></label>

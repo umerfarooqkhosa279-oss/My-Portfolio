@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Save } from 'lucide-react';
-import { supabase, uploadFile } from '../lib/supabase';
+import { cloudflare, uploadFile } from '../lib/cloudflare';
 import { useSettings } from '../context/SettingsContext';
 import { defaultSettings } from '../data/demo';
 
@@ -23,9 +23,9 @@ export default function SettingsManager() {
 
   async function save() {
     try {
-      if (!supabase) throw new Error('Supabase is not configured.');
+      if (!cloudflare) throw new Error('Cloudflare is not configured.');
       for (const [key, value] of Object.entries(local)) {
-        const { error } = await supabase.from('site_settings').upsert({ key, value }, { onConflict: 'key' });
+        const { error } = await cloudflare.from('site_settings').upsert({ key, value }, { onConflict: 'key' });
         if (error) throw error;
       }
       setMessage('Settings saved and applied.');

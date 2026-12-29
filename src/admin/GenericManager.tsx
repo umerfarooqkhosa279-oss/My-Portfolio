@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import { ManagerConfig } from '../types/content';
-import { supabase, uploadFile } from '../lib/supabase';
+import { cloudflare, uploadFile } from '../lib/cloudflare';
 
 function emptyRecord(config: ManagerConfig) {
   return config.fields.reduce((acc, field) => ({ ...acc, [field.name]: field.type === 'json' ? {} : field.type === 'number' ? 0 : '' }), {} as Record<string, any>);
@@ -27,11 +27,11 @@ export default function GenericManager({ config, onChanged }: { config: ManagerC
   async function load() {
     setLoading(true);
     try {
-      if (!supabase) throw new Error('Supabase is not configured.');
+      if (!cloudflare) throw new Error('Cloudflare is not configured.');
 
       const query = config.singleton
-        ? supabase.from(config.table).select('*').order('updated_at', { ascending: false }).limit(1)
-        : supabase.from(config.table).select('*').order('sort_order', { ascending: true });
+        ? cloudflare.from(config.table).select('*').order('updated_at', { ascending: false }).limit(1)
+        : cloudflare.from(config.table).select('*').order('sort_order', { ascending: true });
 
       const { data, error } = await query;
       if (error) throw error;
@@ -54,14 +54,14 @@ export default function GenericManager({ config, onChanged }: { config: ManagerC
   async function save(e: FormEvent) {
     e.preventDefault();
     try {
-      if (!supabase || !editing) throw new Error('Missing Supabase or record.');
+      if (!cloudflare || !editing) throw new Error('Missing Cloudflare or record.');
       const payload: any = {};
       for (const field of config.fields) payload[field.name] = parseValue(editing[field.name], field.type);
       if (editing.id) {
-        const { error } = await supabase.from(config.table).update(payload).eq('id', editing.id);
+        const { error } = await cloudflare.from(config.table).update(payload).eq('id', editing.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from(config.table).insert(payload);
+        const { error } = await cloudflare.from(config.table).insert(payload);
         if (error) throw error;
       }
       setMessage('Saved successfully.');
@@ -76,8 +76,8 @@ export default function GenericManager({ config, onChanged }: { config: ManagerC
   async function remove(id: string) {
     if (!confirm('Delete this record?')) return;
     try {
-      if (!supabase) throw new Error('Supabase is not configured.');
-      const { error } = await supabase.from(config.table).delete().eq('id', id);
+      if (!cloudflare) throw new Error('Cloudflare is not configured.');
+      const { error } = await cloudflare.from(config.table).delete().eq('id', id);
       if (error) throw error;
       setMessage('Deleted.');
       await load();
