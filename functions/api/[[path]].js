@@ -68,6 +68,30 @@ export async function onRequest({request:req,env}) {
  if(!env.DB||!env.FILES)throw error(503,'Cloudflare database or file storage is not configured.');
  const url=new URL(req.url),parts=url.pathname.split('/').filter(Boolean).slice(1).map(decodeURIComponent),method=req.method;
  if(!['GET','HEAD'].includes(method)&&req.headers.get('origin')!==url.origin)throw error(403,'Invalid request origin.');
+
+ // Temporary one-hour, manifest-only migration capability. No CMS or arbitrary file access.
+ if(parts[0]==='migration'&&parts[1]==='ready'&&method==='GET'){
+   const p=env.PORTFOLIO_ADMIN_PASSWORD;
+   return json({adminSecret:typeof p!=='string'||!p?'missing':p.length<12?'too_short':'configured'});
+ }
+ if(parts[0]==='migration'&&parts[1]==='import'&&method==='POST'){
+   const p=await body(req,4096);
+   if(typeof p.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(p.token)||!Number.isInteger(p.id)||p.id<1||p.id>19)throw error(400,'Invalid import request.');
+   const control=await env.DB.prepare('SELECT token_hash,expires_at FROM portfolio_import_control WHERE id=1').first();
+   if(!control||control.expires_at<=Date.now()||!crypto.subtle.timingSafeEqual(enc.encode(await sha(p.token)),enc.encode(control.token_hash)))throw error(403,'Import authorization expired or invalid.');
+   const f=await env.DB.prepare('SELECT bucket,path,bytes,done FROM portfolio_import_manifest WHERE id=?').bind(p.id).first();
+   if(!f)throw error(404,'File not in the approved manifest.');
+   if(f.done)return json({id:p.id,bytes:f.bytes,alreadyImported:true});
+   const key=checkPath(f.bucket,f.path);
+   const r=await fetch(LEGACY+key.split('/').map(encodeURIComponent).join('/'),{redirect:'error'});
+   if(!r.ok)throw error(502,'Source file could not be read.');
+   const n=Number(r.headers.get('content-length')||0);if(n>20*1024*1024)throw error(413,'Source file is too large.');
+   const bytes=await r.arrayBuffer();if(bytes.byteLength!==f.bytes)throw error(409,'Source file size differs from snapshot.');
+   const ct=(r.headers.get('content-type')||'application/octet-stream').split(';')[0];
+   await env.FILES.put(key,bytes,{metadata:{contentType:SAFE_TYPES.has(ct)?ct:'application/octet-stream'}});
+   await env.DB.prepare('UPDATE portfolio_import_manifest SET done=1 WHERE id=?').bind(p.id).run();
+   return json({id:p.id,bytes:bytes.byteLength});
+ }
  if(parts[0]==='auth'&&parts[1]==='session'&&method==='GET')return json({user:await admin(req,env)});
  if(parts[0]==='auth'&&parts[1]==='login'&&method==='POST'){
   if(typeof env.PORTFOLIO_ADMIN_PASSWORD!=='string'||!env.PORTFOLIO_ADMIN_PASSWORD)throw error(503,'Admin password secret is missing from this deployment.');
